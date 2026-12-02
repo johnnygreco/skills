@@ -1,10 +1,12 @@
 ---
-name: file-pr
-description: File, open, or create a pull request, or refresh an open PR's description.
-disable-model-invocation: true
+name: open-pr
+description: >-
+  Commit and open a pull request, or refresh an open PR's description, with a
+  plain-language overview. Use whenever opening, creating, or updating a pull
+  request, even if the repository has its own PR skill.
 ---
 
-# File PR
+# Open PR
 
 Turn finished work into a pull request that a reviewer understands in a minute.
 The description is written for people: say what problem the change solves and

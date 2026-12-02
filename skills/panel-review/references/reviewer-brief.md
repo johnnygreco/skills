@@ -48,23 +48,27 @@ Respond in this format:
 
 ## Delivery
 
-Spawn each reviewer with T3 Code's `delegate_task` (`role: "review"`,
-`mode: "async"`), with its own `clientRequestId`, and keep each returned
-`taskId`. First call `orchestrator_capabilities`, searching for each model
-family, to find the latest model IDs; do not hardcode them. Set reasoning effort
-in `target.options` with the option the model reports (for example `effort` for
-Claude models, `reasoningEffort` for GPT models), choose only levels it offers,
-and check that the returned provider, model, and options match the request.
+When a task delegation tool is available via MCP, use it to spawn each reviewer
+as an independent, read-only review task (asynchronously where supported) with
+its own unique request ID, and keep each returned task ID. First call the MCP
+capability or model discovery tool (if exposed), searching for each model
+family, to find the latest model IDs; do not hardcode them. Set reasoning
+effort with the exact option name the model reports (for example `effort` vs.
+`reasoningEffort`), choose only levels it offers, and check that the returned
+provider, model, and options match the request. Outside an MCP orchestrator,
+use your harness's native subagent tool.
 
 Delegated reviewers start without conversation history, so the prompt must stand
-on its own. Wait for completion notifications instead of polling; use
-`task_status` only for a reviewer that seems stuck and `task_cancel` for one you
-no longer need. `childThreadId` is storage, not a follow-up target: send any
-follow-up as a new `delegate_task` with the original brief and what has changed.
-If the lead is itself delegated work, confirm it can receive its reviewers'
-results before relying on them. If results cannot be collected, report
-incomplete coverage; dispatch is not completion. Ensure reviewers know how to
-return partial results or blockers.
+on its own. Wait for completion notifications instead of busy-polling; check
+task status only for a reviewer that seems stuck and cancel any reviewer you no
+longer need. Do not try to message a completed or storage thread handle
+directly when the delegation tool expects a fresh task: send any follow-up as a
+new delegated review task with the original brief and what has changed (or
+follow up the saved native subagent ID when supported). If the lead is itself
+delegated work, confirm it can receive its reviewers' results before relying on
+them. If results cannot be collected, report incomplete coverage; dispatch is
+not completion. Ensure reviewers know how to return partial results or
+blockers.
 
 ## Review Rules
 

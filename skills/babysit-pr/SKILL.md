@@ -11,29 +11,28 @@ right.
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: `watch_pull_request` in T3 Code, `pr-wait` everywhere else. Never run
-both on the same PR. Every watcher on a GitHub account shares one rate limit.
+per PR: an event-driven PR watch tool exposed by your harness or MCP server
+when available, or `pr-wait` everywhere else. Never run both on the same PR.
+Every watcher on a GitHub account shares one rate limit.
 
-### In T3 Code: `watch_pull_request`
+### With an MCP or harness PR watch tool
 
-Handle the existing checks and comments first. Then call
-`watch_pull_request` and end your turn. T3 Code wakes you with a message when
-a check fails, the required checks pass, someone comments or reviews, or the
-branch conflicts.
+Handle the existing checks and comments first. Then register the PR watch and
+end your turn so the harness wakes you with a message when a check fails, the
+required checks pass, someone comments or reviews, or the branch conflicts.
 
-- **Only the thread that owns the PR watches it.** If you are a delegated
-  child task (a reviewer, a Sol round, any `delegate_task` child), never call
-  `watch_pull_request`. The parent owns the PR. Do not watch PRs you are not
-  working on.
+- **Only the session that owns the PR watches it.** If you are a delegated
+  child task (a reviewer, a `pair-loop` round, or any subagent), never start a
+  PR watch. The parent owns the PR. Do not watch PRs you are not working on.
 - **A wake is news, not a merge decision.** Check the merge gate yourself.
-- **Unwatch when you hand off.** A watched thread stays in Working and out of
-  the user's inbox. When you stop (ready, blocked, or asking the user a question),
-  call `unwatch_pull_request` first. A merge or close ends the watch on its
+- **Unwatch when you hand off.** A watched session stays active and out of the
+  user's inbox. When you stop (ready, blocked, or asking the user a question),
+  call the harness's unwatch tool first. A merge or close ends the watch on its
   own.
-- **"Stopped watching, could not read it"** usually means GitHub's rate limit
-  is used up. Run `gh api rate_limit --jq .resources.graphql` before you
-  watch again. If `remaining` is near 0, wait for `reset` with one background
-  command, then watch again. Never watch again in a tight loop.
+- **If the watch stops because it could not read the PR,** GitHub's rate limit
+  is usually used up. Run `gh api rate_limit --jq .resources.graphql` before
+  you watch again. If `remaining` is near 0, wait for `reset` with one
+  background command, then watch again. Never re-watch in a tight loop.
 
 ### Everywhere else: `pr-wait`
 
@@ -112,14 +111,15 @@ two fixes both reach the cause, prefer the one that deletes or narrows code.
 
 Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
 new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-`watch_pull_request` reports conflicts only, so check for BEHIND yourself
-before you call the PR ready.
+An event-driven PR watch tool may report conflicts only, so check for BEHIND
+yourself before you call the PR ready.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
 If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or in T3 Code when the merge gate passes on the latest
-head. Merge only when the user explicitly requested it;
+when `pr-wait` exits 0, or when using an event-driven PR watch tool and the
+merge gate passes on the latest head. Merge only when the user explicitly
+requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and

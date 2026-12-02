@@ -78,11 +78,12 @@ risk is subtle or consequential. Different models bring different perspectives,
 which is most valuable where reviewers overlap on a consequential risk. If a
 family is unavailable, use the others and record the gap.
 
-Spawn **independent review agents** with T3 Code's `delegate_task`,
-concurrently where practical. Do not silently substitute the lead's own review
-for an available, permitted independent review. If independent execution is
-unavailable, fails, or conflicts with the user's constraints, perform the useful
-review that remains and disclose the cause and loss of independence.
+Spawn **independent review agents** concurrently where practical — using an MCP
+task delegation tool when available, or the harness's native subagent tool
+otherwise. Do not silently substitute the lead's own review for an available,
+permitted independent review. If independent execution is unavailable, fails,
+or conflicts with the user's constraints, perform the useful review that
+remains and disclose the cause and loss of independence.
 
 Read the [reviewer brief](references/reviewer-brief.md) when preparing assignments.
 Give each reviewer the target packet, relevant rules and lens questions, scope,

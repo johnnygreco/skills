@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pair Loop"
+  short_description: "Iterative builder-reviewer loop with any named model"
+  default_prompt: "Use $pair-loop to review and harden these changes."
