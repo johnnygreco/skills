@@ -86,9 +86,10 @@ independent check; weigh that when choosing.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
-watcher from `babysit-pr` so something wakes you when the PR changes — using an
-MCP or harness event-driven PR watch tool when available, or `pr-wait`
-otherwise. If you stop before the merge, stop or unwatch the PR watch first.
+watcher from `babysit-pr` so something wakes you when the PR changes — using a
+harness or MCP PR watch tool only when its description confirms it resumes this
+session after your turn ends, or `pr-wait` otherwise. If you stop before the
+merge, stop or unwatch the PR watch first.
 
 ## Proof
 
@@ -138,6 +139,8 @@ link, what blocks you, and the options with your recommendation first.
 Ask only when you cannot continue alone:
 
 - You cannot prove the change.
+- `pair-loop` cannot run for a required check or ends disputed or unapproved on a
+  blocking finding.
 - An accepted blocker you cannot fix remains after the panel rounds.
 - The merge gate cannot pass, and you cannot fix that yourself.
 - The next step is outside the grant above: deleting data, touching production,

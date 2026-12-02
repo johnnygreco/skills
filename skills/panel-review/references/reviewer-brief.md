@@ -48,23 +48,25 @@ Respond in this format:
 
 ## Delivery
 
-When a task delegation tool is available via MCP, use it to spawn each reviewer
-as an independent, read-only review task (asynchronously where supported) with
-its own unique request ID, and keep each returned task ID. First call the MCP
-capability or model discovery tool (if exposed), searching for each model
-family, to find the latest model IDs; do not hardcode them. Set reasoning
+When a task delegation tool is available via MCP and supports the chosen models
+and effort levels, use it to spawn each reviewer as an independent, read-only
+review task (asynchronously where supported), following the tool's contract for
+request identifiers and task handles, and keep each returned task ID. First call
+the MCP capability or model discovery tool (if exposed), searching for each
+model family, to find the latest model IDs; do not hardcode them. Set reasoning
 effort with the exact option name the model reports (for example `effort` vs.
 `reasoningEffort`), choose only levels it offers, and check that the returned
-provider, model, and options match the request. Outside an MCP orchestrator,
-use your harness's native subagent tool.
+provider, model, and options match the request. Outside an MCP orchestrator —
+or when a native subagent route is required for the chosen model — use your
+harness's native subagent tool.
 
-Delegated reviewers start without conversation history, so the prompt must stand
-on its own. Wait for completion notifications instead of busy-polling; check
-task status only for a reviewer that seems stuck and cancel any reviewer you no
-longer need. Do not try to message a completed or storage thread handle
-directly when the delegation tool expects a fresh task: send any follow-up as a
-new delegated review task with the original brief and what has changed (or
-follow up the saved native subagent ID when supported). If the lead is itself
+Delegated reviewers usually start without conversation history, so the prompt
+must stand on its own. Wait for completion notifications instead of
+busy-polling; check task status only for a reviewer that seems stuck and cancel
+any reviewer you no longer need. Follow the delegation tool's contract for
+follow-ups: dispatch a fresh review task with the original brief and what has
+changed when the tool expects new tasks rather than continuing a completed run,
+or follow up the saved native subagent ID when supported. If the lead is itself
 delegated work, confirm it can receive its reviewers' results before relying on
 them. If results cannot be collected, report incomplete coverage; dispatch is
 not completion. Ensure reviewers know how to return partial results or

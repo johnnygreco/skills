@@ -11,28 +11,31 @@ right.
 ## Waiting
 
 Never write your own watcher, polling loop, or `sleep` loop. Use one watcher
-per PR: an event-driven PR watch tool exposed by your harness or MCP server
-when available, or `pr-wait` everywhere else. Never run both on the same PR.
-Every watcher on a GitHub account shares one rate limit.
+per PR: a PR watch tool exposed by your harness or MCP server **whose own
+description documents that it wakes and resumes this session on PR events after
+your turn ends**, or `pr-wait` everywhere else. If a tool only subscribes to
+notifications or does not resume an ended turn, do not end your turn on it —
+use its in-turn wait (if any) or `pr-wait`. Never run two watchers on the same
+PR. Every watcher on a GitHub account shares one rate limit.
 
-### With an MCP or harness PR watch tool
+### With a session-resuming PR watch tool
 
 Handle the existing checks and comments first. Then register the PR watch and
-end your turn so the harness wakes you with a message when a check fails, the
-required checks pass, someone comments or reviews, or the branch conflicts.
+end your turn so the harness wakes you when PR events arrive (follow the tool's
+own description for supported event types, unwatch mechanics, and error
+handling).
 
 - **Only the session that owns the PR watches it.** If you are a delegated
   child task (a reviewer, a `pair-loop` round, or any subagent), never start a
   PR watch. The parent owns the PR. Do not watch PRs you are not working on.
-- **A wake is news, not a merge decision.** Check the merge gate yourself.
-- **Unwatch when you hand off.** A watched session stays active and out of the
-  user's inbox. When you stop (ready, blocked, or asking the user a question),
-  call the harness's unwatch tool first. A merge or close ends the watch on its
-  own.
-- **If the watch stops because it could not read the PR,** GitHub's rate limit
-  is usually used up. Run `gh api rate_limit --jq .resources.graphql` before
-  you watch again. If `remaining` is near 0, wait for `reset` with one
-  background command, then watch again. Never re-watch in a tight loop.
+- **A wake is news, not a merge decision.** Verify live PR readiness yourself.
+- **Unwatch when you hand off.** When you stop (ready, blocked, or asking the
+  user a question), call the harness's unwatch tool first so the session does
+  not remain watched unnecessarily.
+- **On repeated read or rate-limit stop errors,** check
+  `gh api rate_limit --jq .resources.graphql` before watching again. If
+  `remaining` is near 0, wait for `reset` with one background command, then
+  watch again. Never re-watch in a tight loop.
 
 ### Everywhere else: `pr-wait`
 
@@ -111,15 +114,18 @@ two fixes both reach the cause, prefer the one that deletes or narrows code.
 
 Keep an eye on changes to `main` and rebase when needed. `pr-wait` reports when
 new base commits touch this PR's files, and when the PR becomes BEHIND or DIRTY.
-An event-driven PR watch tool may report conflicts only, so check for BEHIND
+A session-resuming PR watch tool may report conflicts only, so check for BEHIND
 yourself before you call the PR ready.
 If an overlapping PR makes this one obsolete, stop monitoring, report it to the
 user, and ask before closing the PR unless closure was explicitly authorized.
 
-If nothing has changed, stay quiet rather than posting filler comments. Stop
-when `pr-wait` exits 0, or when using an event-driven PR watch tool and the
-merge gate passes on the latest head. Merge only when the user explicitly
-requested it;
+If nothing has changed, stay quiet rather than posting filler comments. Treat
+any watcher return (`pr-wait` exit 0 or a watch-tool wake) as a trigger to
+check live PR state on the latest head, not as a readiness verdict by itself.
+Stop once required checks are green, no unresolved review threads or active
+`CHANGES_REQUESTED` reviews remain, and the branch is neither `BEHIND` nor
+`DIRTY` (plus any stricter merge gate from a calling workflow). Merge only when
+the user explicitly requested it;
 otherwise report that the PR is ready. Right before a merge, run `git fetch` and
 check the PR again. Never merge when it is BEHIND or DIRTY, or when base commits
 that landed after the last green run touch this PR's files. Rebase, push, and
