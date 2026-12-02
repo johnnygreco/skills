@@ -1,13 +1,6 @@
 ---
 name: pair-loop
-description: >-
-  Run a tight, iterative pair review loop between the builder and one
-  independent reviewer agent on a diff, commit, branch, PR, plan, or document
-  until substantive issues are fixed at their cause. Supports any reviewer model
-  and reasoning effort named by the user (defaulting to the latest version of
-  the current model at high effort). Use when asked for a pair loop, iterative
-  code review loop, or focused back-and-forth review; use panel-review instead
-  for a multi-reviewer panel.
+description: Use when the user says "pair loop" or asks for a pair review loop.
 ---
 
 # Pair Loop

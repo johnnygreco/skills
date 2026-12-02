@@ -1,9 +1,6 @@
 ---
 name: ship-to-pr
-description: >-
-  Run the ship-to-main workflow to finish, prove, review, open, and babysit a
-  pull request, stopping with the PR merge-ready and never merging it. Explicit
-  invocation only.
+description: Trigger this if the user says 'ship to pr'.
 disable-model-invocation: true
 ---
 

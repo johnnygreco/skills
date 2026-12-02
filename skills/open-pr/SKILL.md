@@ -1,9 +1,6 @@
 ---
 name: open-pr
-description: >-
-  Commit and open a pull request, or refresh an open PR's description, with a
-  plain-language overview. Use whenever opening, creating, or updating a pull
-  request, even if the repository has its own PR skill.
+description: Open, file, or create a pull request, or refresh an open PR's description.
 ---
 
 # Open PR

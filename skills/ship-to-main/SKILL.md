@@ -1,8 +1,6 @@
 ---
 name: ship-to-main
-description: >-
-  Autonomously finish, prove, review, open, babysit, and merge a pull request
-  to the default branch without supervision. Explicit invocation only.
+description: Trigger this if the user says 'ship to main'.
 disable-model-invocation: true
 ---
 
