@@ -142,8 +142,8 @@ S1 [blocker|should|nit] <file>:<line or section> <claim>. Cause: <root cause>. F
 
 ### Round 2+ brief
 
-Include the Round 1 rules, target, base diff command (or document version),
-intent, and out-of-scope header, then append:
+Include the Round 1 rules, target, snapshot/inspect header, intent, and
+out-of-scope lines, then append:
 
 ```text
 Round <N> follow-up (check ONLY open IDs and changes since Round <N-1>).

@@ -54,7 +54,7 @@ unresolved threads, PR closed), and 2 on bad input.
   head, and no unresolved threads. Use this to babysit.
 - `green`: required checks only. Use it when the repo has no Greptile or
   Macroscope. In a repo with no CI checks, neither `green` nor `ready` exits 0;
-  use `any-change` and check the merge gate yourself.
+  use `any-change` and check live PR readiness yourself.
 - `any-change`: exit on the first event.
 
 It needs a `gh` release that supports `gh pr checks --json`; older releases
