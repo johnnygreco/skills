@@ -1,0 +1,4 @@
+interface:
+  display_name: "Open PR"
+  short_description: "Commit and open a PR with a plain-language overview"
+  default_prompt: "Use $open-pr to commit these changes and open or refresh the pull request."

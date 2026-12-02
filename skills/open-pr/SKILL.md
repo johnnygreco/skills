@@ -1,10 +1,9 @@
 ---
-name: file-pr
-description: File, open, or create a pull request, or refresh an open PR's description.
-disable-model-invocation: true
+name: open-pr
+description: Open, file, or create a pull request, or refresh an open PR's description.
 ---
 
-# File PR
+# Open PR
 
 Turn finished work into a pull request that a reviewer understands in a minute.
 The description is written for people: say what problem the change solves and
@@ -14,6 +13,12 @@ Use this skill for every pull request, even when the repository has its own
 pull request skill. Still honor the repository's conventions: its
 `.github/PULL_REQUEST_TEMPLATE.md`, branch, commit, and title styles, and
 writing rules.
+
+If an open pull request already exists and you are only refreshing its title or
+description (no new commits to create or push), skip `Prepare the Branch` and
+`Open`: inspect the PR's current diff against its base, draft the updated text
+with the sections below, and edit the PR directly as described in
+`Keep the Description True`.
 
 ## Prepare the Branch
 
@@ -106,9 +111,10 @@ the user says to.
 
 ## Keep the Description True
 
-When the head commit changes after review fixes or a rebase, update the
-description so it still matches the pull request: rewrite the overview if the
-outcome changed, and refresh the verification section. Use
+When refreshing an existing pull request's description — or whenever review
+fixes or a rebase move the head commit — update the description so it still
+matches the pull request: rewrite the overview if the outcome changed, and
+refresh the verification section. Use
 `gh pr edit <n> --body-file <file>`, or
 `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@<file>` when GraphQL is
 used up.

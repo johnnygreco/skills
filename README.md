@@ -28,14 +28,14 @@ npx skills update    # update installed skills
 | [`repo-spring-cleaning`](skills/repo-spring-cleaning) | Runs an evidence-based repository spring cleaning pass, including docs, tooling, agent assets, validation, and independent review when available. | For periodic maintenance or broad cleanup work that should improve maintainability without changing behavior. |
 | [`panel-review`](skills/panel-review) | Spawns independent review agents with tailored lenses and produces a verified report. | For deep review of a PR, branch, design, or substantial change. |
 | [`show-me-your-work`](skills/show-me-your-work) | Maintains an append-only decision log with evidence, verification outcomes, and a handoff audit. | For long-running or unattended work that needs a reviewable trail, or auditing an existing trail. |
-| [`sol-loop`](skills/sol-loop) | Loops a single GPT Sol reviewer over a change within a small round budget, keeping scope tight, fixing accepted findings at their cause, and recording a findings ledger. | When you say "sol loop" to harden a change before or after filing a PR. |
-| [`full-send`](skills/full-send) | Takes a change to a merged PR unattended: proof, Sol review, filing, a panel review, babysitting, and merge once the gate passes. | When you say "full send" and won't be watching the thread. |
-| [`full-stop`](skills/full-stop) | Runs the `full-send` workflow but stops with the PR ready for you to merge. | When you say "full stop" and want to make the final merge call. |
+| [`pair-loop`](skills/pair-loop) | Runs a tight iterative builder-reviewer loop with any named model (defaulting to the latest version of the current model at high effort), keeping scope tight, fixing accepted findings at their cause, and tracking a findings ledger. | For focused back-and-forth review to harden a diff, PR, plan, or document before or after opening a PR. |
+| [`ship-to-main`](skills/ship-to-main) | Takes a change to a merged PR unattended: proof, pair-loop review, opening the PR, panel review, babysitting, and merge once the gate passes. | When you explicitly invoke it and won't be watching the thread. |
+| [`ship-to-pr`](skills/ship-to-pr) | Runs the `ship-to-main` workflow but stops with the PR ready for you to merge. | When you explicitly invoke it and want to make the final merge call. |
 | [`babysit-pr`](skills/babysit-pr) | Watches a PR through CI and bot review with an event-driven watcher, fixing real findings and declining the rest. | When asked to monitor, watch, or babysit a PR. |
 | [`leaving-pr-comments`](skills/leaving-pr-comments) | Formats agent-authored GitHub comments with an attribution callout and a direct style. | Whenever an agent comments on GitHub on your behalf. |
-| [`file-pr`](skills/file-pr) | Commits and opens a pull request whose overview explains the problem and the result in plain words before any technical detail. | When you invoke it explicitly, and whenever `full-send` or `full-stop` files a PR, even if the repository has its own PR skill. |
+| [`open-pr`](skills/open-pr) | Commits and opens a pull request whose overview explains the problem and the result in plain words before any technical detail. | Whenever opening, creating, or updating a pull request (including from `ship-to-main` or `ship-to-pr`), even if the repository has its own PR skill. |
 
-`full-send` and `full-stop` call on `sol-loop`, `file-pr`, `panel-review`, and `babysit-pr`, and `full-stop` also reads `full-send`, so install them together in the same scope.
+`ship-to-main` and `ship-to-pr` call on `pair-loop`, `open-pr`, `panel-review`, and `babysit-pr`, and `ship-to-pr` also reads `ship-to-main`, so install them together in the same scope.
 
 ## Contributing & authoring
 
@@ -43,7 +43,7 @@ See [AGENTS.md](AGENTS.md) for layout rules and validation before adding or edit
 
 ## Credits
 
-- [`sol-loop`](skills/sol-loop), [`full-send`](skills/full-send), [`full-stop`](skills/full-stop), [`babysit-pr`](skills/babysit-pr), and [`leaving-pr-comments`](skills/leaving-pr-comments) are adapted from [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills), Copyright (c) 2026 Theo Browne, used under the MIT License. [`file-pr`](skills/file-pr) adapts that repository's `file-pr` skill.
+- [`pair-loop`](skills/pair-loop), [`ship-to-main`](skills/ship-to-main), [`ship-to-pr`](skills/ship-to-pr), [`babysit-pr`](skills/babysit-pr), [`leaving-pr-comments`](skills/leaving-pr-comments), and [`open-pr`](skills/open-pr) are adapted from [`t3dotgg/tstack`](https://github.com/t3dotgg/tstack/tree/main/skills), Copyright (c) 2026 Theo Browne, used under the MIT License.
 - The guidance on fixing causes over symptoms and on reviewing design, in [`panel-review`](skills/panel-review) and the review loops, adapts ideas from [`pstack`](https://github.com/cursor/plugins/tree/main/pstack), Copyright (c) 2026 Lauren Tan, used under the MIT License.
 
 ## License
