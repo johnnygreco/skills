@@ -1,6 +1,6 @@
 ---
 name: ship-to-pr
-description: Trigger this if the user says 'ship to pr'.
+description: Finish, prove, review, open, and prepare a PR without merging.
 disable-model-invocation: true
 ---
 

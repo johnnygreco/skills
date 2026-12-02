@@ -1,6 +1,6 @@
 ---
 name: ship-to-main
-description: Trigger this if the user says 'ship to main'.
+description: Finish, prove, review, open, babysit, and merge a PR unattended.
 disable-model-invocation: true
 ---
 
