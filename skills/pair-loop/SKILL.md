@@ -217,8 +217,8 @@ substantive fix not yet verified, a fix the reviewer found still open, or an
 accepted regression. Every substantive edit needs a round that verifies it.
 Otherwise stop with one outcome:
 
-1. **`approved`:** the reviewer's latest verdict is `APPROVE` on the final
-   snapshot, and you overruled no `blocker` or `should`.
+1. **`approved`:** the reviewer's latest verdict is `APPROVE`, no substantive
+   edit followed it, and you overruled no `blocker` or `should`.
 2. **`closed`:** otherwise, when every accepted finding is `resolved` or none
    was accepted.
 3. **`not verified`:** the budget ended with an accepted finding still open or a
