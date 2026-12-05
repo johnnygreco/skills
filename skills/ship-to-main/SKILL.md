@@ -56,13 +56,14 @@ It also does not bypass a harness or system approval prompt if one appears.
    the change.
 5. **Panel review the PR.** Run one round of the `panel-review` skill on the PR
    head against its base. This invocation authorizes fixing its accepted
-   findings. Fix them with `pair-loop`, carrying over the step 3 ledger with a
-   fresh round budget: fix each finding at its cause, have the reviewer check
-   the fix delta, and ensure proof covers it. Decline the rest with a written
-   reason and list them as follow-ups. Push once `pair-loop` agrees.
-   If the round reported an accepted blocker or high finding, you may run one
-   more panel round on the new head to check whether those findings are resolved
-   and whether the fixes regressed anything. Fix its findings the same way.
+   findings. Fix them as `panel-review`'s "Fix Findings When Asked" section
+   describes: fix each at its cause, ensure proof covers it, and verify the fix
+   delta once. Decline the rest with a written reason and list them as
+   follow-ups. Push once the verification finds each fix resolved without a
+   regression. If the round reported an accepted blocker or high finding, that
+   verification may be one more panel round on the new head, checking whether
+   those findings are resolved and whether the fixes regressed anything. Fix
+   its findings the same way, verifying each fix delta once.
    Never run a third panel round. If an accepted blocker you cannot fix still
    stands, the third round is human review: as a last resort, ask the user (see
    "Asking the user") and do not merge until they answer.
@@ -72,15 +73,18 @@ It also does not bypass a harness or system approval prompt if one appears.
    you push it.
 7. **Merge** when the merge gate passes.
 8. **Report** in your final message: the PR link, the merge commit, your proof,
-   the `pair-loop` and panel outcomes, and each decision you made for the user.
+   the `pair-loop` and panel outcomes, the review cost (findings raised,
+   accepted, and declined, and the lines review fixes added and removed), and
+   each decision you made for the user.
 
 Feel free to delegate fixes using an MCP task delegation tool (when available)
 or native subagents, choosing the latest Opus, GPT Sol, or Fable at medium to
 xhigh effort and matching each fix to their strengths as you would a reviewer.
-Give each fixer a self-contained brief, and its own worktree when fixes run in
-parallel. You keep the ledger, the proof, commits, pushes, and the PR watch. A
-fixer of the same model as the reviewer checking its work gets a less
-independent check; weigh that when choosing.
+Give each fixer a self-contained brief, such as `pair-loop`'s
+[fixer handoff](../pair-loop/references/lead-orchestrated.md), and its own
+worktree when fixes run in parallel. You keep the ledger, the proof, commits,
+pushes, and the PR watch. A fixer of the same model as the reviewer checking
+its work gets a less independent check; weigh that when choosing.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the
@@ -111,8 +115,9 @@ Ask the user.
 Full confidence means all of these are true on the latest commit:
 
 - Your proof covers every change in the diff.
-- The panel review is finished, each accepted blocker is fixed, and every other
-  accepted finding is fixed or declined with a written reason.
+- The panel review is finished, each accepted blocker is fixed, every other
+  accepted finding is fixed or declined with a written reason, and each fix
+  delta was verified.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a
   written reason.
@@ -137,8 +142,8 @@ link, what blocks you, and the options with your recommendation first.
 Ask only when you cannot continue alone:
 
 - You cannot prove the change.
-- `pair-loop` cannot run for a required check or ends disputed or unapproved on a
-  blocking finding.
+- `pair-loop` cannot run, or ends `not verified` with an accepted blocker still
+  open or unverified.
 - An accepted blocker you cannot fix remains after the panel rounds.
 - The merge gate cannot pass, and you cannot fix that yourself.
 - The next step is outside the grant above: deleting data, touching production,

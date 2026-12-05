@@ -45,4 +45,5 @@ the user. If someone else merged it, report that instead.
 
 If you started an MCP or harness PR watch, stop or unwatch it before the
 handoff or a question. Report the PR link, final head, verdict, proof, reviewer
-outcome, and remaining risks. State whether the PR is still open and unmerged.
+outcomes, review cost, and remaining risks. State whether the PR is still open
+and unmerged.
