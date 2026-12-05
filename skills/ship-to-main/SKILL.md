@@ -82,9 +82,10 @@ or native subagents, choosing the latest Opus, GPT Sol, or Fable at medium to
 xhigh effort and matching each fix to their strengths as you would a reviewer.
 Give each fixer a self-contained brief, such as `pair-loop`'s
 [fixer handoff](../pair-loop/references/lead-orchestrated.md), and its own
-worktree when fixes run in parallel. You keep the ledger, the proof, commits,
-pushes, and the PR watch. A fixer of the same model as the reviewer checking
-its work gets a less independent check; weigh that when choosing.
+worktree when fixes run in parallel. A fixer commits its own fixes; you keep
+the ledger, the proof, pushes, and the PR watch. A fixer of the same model as
+the reviewer checking its work gets a less independent check; weigh that when
+choosing.
 
 Stay active from step 1 to step 8. If you end your turn while checks or bots are
 pending, the work stops, because nobody will prompt you again. Wait with the

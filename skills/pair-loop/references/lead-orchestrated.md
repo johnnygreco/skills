@@ -52,7 +52,7 @@ Check: <command and result that shows the fix>
 
 - Read each fix's diff before it goes to verification. Send back or revert a
   fix that is larger than its finding or adds what the design ruled out.
-- Rule again on any finding the fixer reports as untrue or unreached. A finding
-  you then decline is declined like any other.
-- Update the ledger, then dispatch the verification round (`SKILL.md`,
-  section 2).
+- Rule again on any finding the fixer left unfixed. Decline it like any other,
+  or, when the fixer stopped on size or scope, write the design and hand it off
+  again.
+- Update the ledger, then continue as `SKILL.md` section 4 says.

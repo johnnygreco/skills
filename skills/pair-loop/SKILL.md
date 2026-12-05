@@ -46,11 +46,12 @@ finding, and later rounds only verify the accepted fixes.
   contract change on a plan or document. Comment, wording, and format edits are
   not substantive.
 - **Rounds:** Round 1 reviews the full scoped target. Round 2 verifies the
-  accepted fixes; skip it when Round 1 produced no accepted substantive fix.
-  Round 3 runs only when Round 2 left an accepted finding open or you fixed an
-  accepted regression, and verifies only that. An explicit caller cap (for
-  example, *"at most 1 round"*) overrides this budget, and the user can ask for
-  more rounds.
+  accepted substantive fixes; skip it when there are none. Close a fix that is
+  not substantive with your own check, and mark it `resolved`. Round 3 runs
+  only when an accepted finding is open after Round 2 (a fix still open, or a
+  fix for a regression or a contested decline you accepted), and verifies only
+  that. An explicit caller cap (for example, *"at most 1 round"*) overrides
+  this budget, and the user can ask for more rounds.
 - **One reviewer only:** The reviewer must inspect without editing, committing,
   pushing, commenting on PRs, or starting subagents.
 - **Ledger:** Track every finding with a stable ID (`S1`, `S2`, ...), the
@@ -139,9 +140,9 @@ S1 [blocker|should|nit] <file>:<line or section> <claim>. Reach: <how a supporte
 
 ### Round 2+ brief
 
-Include the Round 1 target, snapshot/inspect header, intent, and out-of-scope
-lines, then append the block below. In Round 3, drop the declined list and the
-contest rule.
+Start with the Round 1 brief's `Review only` line, target, snapshot/inspect
+header, intent, and out-of-scope lines, then append the block below. In Round
+3, drop the declined list and the contest rule.
 
 ```text
 Round <N>: verification only. Do not review the target again. For each fixed
@@ -211,15 +212,15 @@ When a lead orchestrates a separate fixer agent and reviewer agent, follow
 
 ## 4. Continue, Stop, and Report
 
-Start the next round when the budget allows and an accepted finding is open: an
-unverified fix, a fix the reviewer found still open, or an accepted regression.
-Every substantive edit needs a round that verifies it. Otherwise stop with one
-outcome:
+Start the next round when the budget allows and an accepted finding is open: a
+substantive fix not yet verified, a fix the reviewer found still open, or an
+accepted regression. Every substantive edit needs a round that verifies it.
+Otherwise stop with one outcome:
 
 1. **`approved`:** the reviewer's latest verdict is `APPROVE` on the final
    snapshot, and you overruled no `blocker` or `should`.
-2. **`closed`:** otherwise, when every accepted finding is verified resolved or
-   none was accepted.
+2. **`closed`:** otherwise, when every accepted finding is `resolved` or none
+   was accepted.
 3. **`not verified`:** the budget ended with an accepted finding still open or a
    substantive edit unverified. Say what remains. Reaching the budget is never
    approval.
