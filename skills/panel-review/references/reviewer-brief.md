@@ -160,6 +160,7 @@ Findings:
   Lens: <lens>
   Location: <file:line or artifact section>
   Issue: <concrete problem, with the triggering scenario for a defect or the concrete cost for a design problem>
+  Reach: <one sentence: how a supported user or caller meets it in ordinary use; for a design problem, the likely change that pays the cost>
   Evidence: <source/path reasoning or observed result, with locations>
   Cause: <the code or design decision that makes the issue possible, or not traced>
   Impact: <observable consequence or concrete maintenance cost>
